@@ -1,0 +1,48 @@
+<div class="auth-background">
+
+  <div class="auth-header">
+    <h1 class="brand-title">SaludK</h1>
+    <p class="brand-subtitle">Crear cuenta de paciente</p>
+  </div>
+
+  <div class="auth-card">
+
+    <h2>Registro de Usuario</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <!-- Nombre -->
+      <div class="input-group">
+        <input type="text" formControlName="fullName" placeholder="Nombre completo">
+      </div>
+
+      <!-- Email -->
+      <div class="input-group">
+        <input type="email" formControlName="email" placeholder="Correo electrónico">
+      </div>
+
+      <!-- Teléfono -->
+      <div class="input-group">
+        <input type="text" formControlName="phone" placeholder="Teléfono">
+      </div>
+
+      <!-- Contraseña -->
+      <div class="input-group">
+        <input type="password" formControlName="password" placeholder="Contraseña">
+      </div>
+
+      <!-- Confirmar -->
+      <div class="input-group">
+        <input type="password" formControlName="confirmPassword" placeholder="Confirmar contraseña">
+      </div>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Creando cuenta...' : 'Registrarse' }}
+      </button>
+
+      <a routerLink="/login" class="link">¿Ya tienes cuenta? Inicia sesión</a>
+
+    </form>
+
+  </div>
+</div>
